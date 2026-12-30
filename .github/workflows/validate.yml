@@ -12,7 +12,14 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: ruby scripts/validate.rb
+      - name: Validate Agent Skills
+        run: |
+          python3 -m venv "$RUNNER_TEMP/validator"
+          source "$RUNNER_TEMP/validator/bin/activate"
+          python -m pip install skills-ref==0.1.1
+          for skill in skills/*/; do
+            agentskills validate "$skill"
+          done
       - name: Verify local installation for Codex
         working-directory: ${{ runner.temp }}
         run: |

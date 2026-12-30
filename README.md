@@ -71,14 +71,4 @@ For a repeat review in another chat, include the previous report to retain IDs.
 - Independent passes can use multiple agents. Without subagent support,
   reviews run sequentially and fixes receive a disclosed self-review.
 
-## Check the collection
-
-Run these checks from the repository root to validate the local files
-and see which skills the CLI discovers.
-
-```sh
-ruby scripts/validate.rb
-npx skills add . --list
-```
-
 [MIT license](LICENSE)

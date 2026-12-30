@@ -1,10 +1,12 @@
 ---
 name: levi941-code-review
 description: >-
-  On explicit request, combine a project's code review with independent
-  solution and implementation quality reviews, or review changes standalone.
-  Return one verified, prioritized report with stable IDs for follow-up.
-  Review only.
+  Get a comprehensive code review with verified findings, clear priorities
+  and actionable recommendations. Independently assess the overall solution,
+  implementation quality, correctness and maintainability. Combine these
+  checks with your project's existing review workflow or run standalone.
+  Return a single report with stable finding IDs for follow-up.
+  Use only when explicitly requested. Review only.
 ---
 
 # Code review

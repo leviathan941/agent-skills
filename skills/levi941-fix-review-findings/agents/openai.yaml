@@ -1,3 +1,3 @@
 interface:
   display_name: "Levi941 Fix Review Findings"
-  short_description: "Fix and verify one agreed review finding at a time"
+  short_description: "Fix review findings step by step with your approval"

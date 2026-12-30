@@ -1,10 +1,12 @@
 ---
 name: levi941-fix-review-findings
 description: >-
-  Fix agreed review findings one at a time, with checks, review and a user
-  checkpoint after each fix. Use when asked to address review feedback,
-  fix PR comments or work through a report or list of issues. Skip
-  analysis-only requests, reply drafting and standalone code review.
+  Fix review findings one at a time, keeping you in control of every change.
+  Verify each finding, address its root cause, run tests and review the fix
+  before asking for your approval to continue. Finish with a combined review
+  of all changes. Accept feedback from code reviews, PR comments, reports
+  or plain lists. Use for implementing agreed feedback, excluding analysis-only
+  requests, reply drafting and standalone code review.
 ---
 
 # Fix review findings one issue at a time

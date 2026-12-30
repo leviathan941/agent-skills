@@ -1,8 +1,9 @@
-# Agent skills for code review
+# Agent skills
 
-Turn a diff into a numbered review, then choose which findings to fix.
-Both skills work independently. You can start with a local diff or a plain
-list of findings without opening a pull request.
+A collection of reusable agent skills for software development.
+Install individual skills or combine them in the same conversation.
+
+## Catalog
 
 | Skill | When to use it |
 | --- | --- |
@@ -11,19 +12,26 @@ list of findings without opening a pull request.
 
 ## Install
 
-With Node.js and npm available, run these commands from the target project.
-Replace `/path/to/agent-skills` with the absolute path to this checkout.
+With Node.js and npm available, run the [Skills CLI](https://skills.sh/docs/cli)
+from your project directory to choose skills and agents interactively.
 
 ```sh
-npx skills add /path/to/agent-skills --list
-npx skills add /path/to/agent-skills -a codex -y
+npx skills add leviathan941/agent-skills
 ```
 
-To install just one skill, append `--skill levi941-code-review` or
-`--skill levi941-fix-review-findings` to the installation command.
-To update a local installation, update the checkout and repeat the install.
+To install a specific skill for Codex, run either command.
 
-## Try it in Codex
+```sh
+npx skills add leviathan941/agent-skills --skill levi941-code-review -a codex
+npx skills add leviathan941/agent-skills --skill levi941-fix-review-findings -a codex
+```
+
+Run `npx skills update` to update installed skills.
+
+## Example workflow in Codex
+
+Turn a local diff into a numbered review, then choose which findings to fix.
+You can also start with a plain list of findings. Neither step requires a PR.
 
 Ask for a review explicitly.
 
@@ -52,7 +60,7 @@ question, request a revision or say “continue” to advance one step.
 After the last fix, confirm when to review the whole branch or PR.
 For a repeat review in another chat, include the previous report to retain IDs.
 
-## What to expect
+### Review and fix behavior
 
 - The review skill works standalone or alongside a project reviewer. It
   leaves the code unchanged and keeps the report in chat by default.
@@ -65,7 +73,12 @@ For a repeat review in another chat, include the previous report to retain IDs.
 
 ## Check the collection
 
-Run `ruby scripts/validate.rb` from the repository root, then use the
-`--list` command above to check discovery.
+Run these checks from the repository root to validate the local files
+and see which skills the CLI discovers.
+
+```sh
+ruby scripts/validate.rb
+npx skills add . --list
+```
 
 [MIT license](LICENSE)

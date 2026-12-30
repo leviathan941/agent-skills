@@ -1,0 +1,20 @@
+name: Validate skills
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    env:
+      DISABLE_TELEMETRY: 1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: ruby scripts/validate.rb
+      - name: Verify local installation for Codex
+        working-directory: ${{ runner.temp }}
+        run: |
+          npx --yes skills@1.11.0 add "$GITHUB_WORKSPACE" -a codex -y
+          diff -r "$GITHUB_WORKSPACE/skills" .agents/skills

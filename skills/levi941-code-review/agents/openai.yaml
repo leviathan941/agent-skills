@@ -1,0 +1,6 @@
+interface:
+  display_name: "Levi941 Code Review"
+  short_description: "Combine independent code checks into one numbered review"
+
+policy:
+  allow_implicit_invocation: false

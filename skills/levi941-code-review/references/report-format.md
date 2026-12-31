@@ -10,8 +10,17 @@ empty sections and cosmetic nits.
 ## Summary
 
 Identify the change and snapshot, primary skill or review mode, actual
-coverage and limitations. Name skipped primary checks and known reasons,
-including expected skips. Distinguish tests inspected from tests executed.
+coverage and limitations. Summarize coverage and gaps by pass. Name
+skipped primary checks and known reasons, including expected skips.
+Distinguish tests inspected from tests executed.
+
+When using a new or supplied primary report, show its original verdict
+separately from the combined verdict. If absent, say so. Preserve the
+primary's merge requirements when translating severity labels. For
+example, a Major that requires a fix maps to Critical or Blocker by impact.
+For each lowered severity, dismissed primary finding or relaxed verdict,
+state the original assessment and the evidence that changed it. A different
+rating scale alone cannot justify a downgrade.
 
 Every summary must include this exact verdict line:
 
@@ -25,8 +34,10 @@ Exclude group headings, verification gaps and closed items.
 
 Choose the first applicable verdict.
 
-1. **Changes required** when any Blocker or Critical is confirmed.
-2. **Insufficient evidence** when material gaps prevent a reliable conclusion.
+1. **Changes required** when any Blocker or Critical is confirmed or a
+   primary requirement to make changes still stands.
+2. **Insufficient evidence** when material gaps prevent a reliable conclusion
+   or the primary still requires discussion before merge.
 3. **Acceptable with comments** when any Minor or Suggestion remains.
 4. **Questions for the author** when only Questions remain.
 5. **No issues found** when no open items remain.

@@ -68,7 +68,10 @@ For a repeat review in another chat, include the previous report to retain IDs.
   requires separate instructions to commit, push or reply to discussions.
 - Both follow project instructions and respond in your language. Available
   tools determine which tests and linked discussions the agent can access.
-- Independent passes can use multiple agents. Without subagent support,
-  reviews run sequentially and fixes receive a disclosed self-review.
+- The project reviewer runs in its own subagent. Separate passes check
+  the whole solution and every changed hunk. The combined report shows
+  the project verdict and explains any downgrade with evidence.
+  Without subagent support, reviews run sequentially and fixes receive
+  a disclosed self-review.
 
 [MIT license](LICENSE)

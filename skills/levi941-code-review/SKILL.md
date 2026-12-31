@@ -51,36 +51,47 @@ Map the primary's declared checks to the
 use its stated scope and skips. Reserve clearly covered baseline checks
 for the primary. Assign unclear or uncovered checks to the wrapper.
 
-Run applicable passes in parallel with separate fresh contexts whenever
-supported. Share the snapshot, project rules, evidence and relevant
-instructions. Keep findings and prior verdicts separate until all passes
-finish.
+Delegate each applicable pass to a separate subagent with a fresh context.
+Run them in parallel when possible. With limited slots, prioritize Primary
+and its internal delegation. Queue remaining passes as needed.
+If independent contexts are unavailable, run the passes sequentially
+yourself and disclose the lack of isolation.
 
-When independent contexts are unavailable, work sequentially, form
-independent assessments before comparing conclusions and disclose the
-lack of isolation.
+Share the snapshot, requirements, project rules and instructions for each
+pass. Keep findings and verdicts private to each pass until all finish.
+Let each reviewer open the evidence in the order its procedure requires.
 
-1. **Primary.** Follow the selected skill's procedure, including internal
-   delegation and stop conditions. Omit when reusing a matching report
-   or running standalone.
+1. **Primary.** Give a dedicated subagent the selected skill's exact path,
+   target and applicable options, including `--no-file` when supported.
+   Have it follow the full procedure, including internal delegation and
+   stop conditions, and return its own report with the original verdict,
+   severities and limitations. Omit this pass when reusing a matching
+   report or running standalone.
 
 2. **Solution.** Always run the
-   [solution checks](references/review-criteria.md), tracing requirements
-   and scenarios into the implementation.
+   [solution checks](references/review-criteria.md) across the whole change.
+   Trace requirements and scenarios through all affected components and
+   their interactions.
 
 3. **Implementation quality.** Always run the
-   [implementation checks](references/implementation-quality.md), examining
-   individual decisions and alternatives in the changed code.
+   [implementation checks](references/implementation-quality.md) on every
+   changed hunk in every file. For large changes, you can split this pass
+   into batches with explicit file or hunk boundaries.
 
 4. **Baseline.** Run the assigned baseline checks. In standalone mode run
    the full applicable baseline. Omit for additional checks only.
 
-Overlap between Solution, Implementation quality and the primary is
-intentional.
+## Check coverage
 
-Scale investigation depth to risk and complexity. Request findings,
-supporting evidence, material uncertainties and skipped checks.
-Complete the review before prioritizing findings.
+Ask each reviewer for findings, evidence, uncertainties, actual coverage
+and skips. Check each pass separately against its assignment. Account for
+all changed components and their interactions in Solution, and reconcile
+Implementation quality batches against the full diff. Work in one pass
+never counts as coverage in another. Scale depth to risk and complexity.
+
+Finish uncovered work within the corresponding additional pass where
+possible. Disclose remaining gaps before giving a verdict. Complete the
+review before prioritizing findings.
 
 Keep the original allocation if the primary runs partially or skips any
 declared check. Report the skip and known reason. Do not retry, reassign
@@ -107,9 +118,13 @@ Verify proposed remedies independently. When only the problem is
 established, describe the desired outcome without prescribing an
 unverified implementation.
 
-Omit refuted claims and personal preferences. Group duplicates by root
-cause and affected behavior, preserving independently actionable concerns.
+Exclude refuted claims and personal preferences from open findings.
+Group duplicates by root cause and affected behavior, preserving
+independently actionable concerns.
 
 Write one report following [the report rules](references/report-format.md).
-Keep finding sources and dismissed candidates private unless requested.
+Preserve the primary verdict and finding severities unless verified
+evidence justifies a change. Disclose the reasons for any downgrade
+or dismissal of a primary finding. Otherwise keep finding sources and
+dismissed candidates private unless requested.
 Keep no separate review state files.

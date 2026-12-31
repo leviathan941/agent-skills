@@ -6,7 +6,7 @@ description: >-
   implementation quality, correctness and maintainability. Combine these
   checks with your project's existing review workflow or run standalone.
   Return a single report with stable finding IDs for follow-up.
-  Use only when explicitly requested. Review only.
+  Use when asked to review code, a diff, or a pull request. Review only.
 ---
 
 # Code review

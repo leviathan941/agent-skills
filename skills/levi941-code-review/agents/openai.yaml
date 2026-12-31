@@ -3,4 +3,4 @@ interface:
   short_description: "Comprehensive code review with verified, prioritized findings"
 
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true
